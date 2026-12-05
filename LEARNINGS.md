@@ -25,3 +25,7 @@
 - SVG の `fill-rule="evenodd"` でくり抜いた形（枠の中に穴を開けるなど）は、`ictool` でも Liquid Glass の描画でも意図どおりに描かれる。線で描かずに塗りで枠を作るときに使える（2026-10-21）
 - Debug ビルドの `Mullion.app` に入る旧 OS 向けの `AppIcon.icns` は、最大で 128pt@2x（256px）まで。512pt の見た目は `ictool` の 1024px の書き出しで確かめる（2026-10-21）
 - ループ（Claude Code）からは Dock・Finder でのアイコンを撮れない（画面収録の許可が無く、`screencapture` も失敗する）。`ictool` の書き出しとビルドした `AppIcon.icns` で確かめ、実機での見え方は needs-verify の Issue に切り出す（2026-10-21）
+
+## 画面のスクリーンショットを撮るとき
+
+- ループ（Claude Code）から Debug ビルドの実行ファイルを直接起動すると、ウィンドウは `CGWindowListCopyWindowInfo` の on screen の一覧に出ないことがある。`.optionAll` の一覧から owner が `Mullion` のウィンドウ番号を取れば、`screencapture -o -x -l <番号> <保存先>.png` でウィンドウだけを撮れる。撮るには `screencapture` を起動するアプリ（Claude Code を動かしているアプリ）に画面収録の許可が要る。上の 2026-10-21 の項目のときは許可が無く失敗したが、2026-12-06 には許可があり撮れた。撮れなかったら、まずその許可を確かめる。システムがダークのときにライトで撮るには、起動の引数に `-NSRequiresAquaSystemAppearance YES` を付ける（`-AppleInterfaceStyle Light` は効かない）（2026-12-06）
