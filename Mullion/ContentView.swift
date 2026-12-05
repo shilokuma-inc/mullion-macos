@@ -22,6 +22,7 @@ struct ContentView: View {
                     }
                 }
             }
+            CopyrightFooter()
         }
         .padding()
         .frame(minWidth: 600, minHeight: 520)
@@ -58,6 +59,22 @@ private struct TargetAppPicker: View {
             .labelStyle(.iconOnly)
             .help("アプリの一覧を更新")
         }
+    }
+}
+
+/// 著作権表示。設定画面が無いので、メインウィンドウのいちばん下に小さく出す
+private struct CopyrightFooter: View {
+    var body: some View {
+        VStack(spacing: 2) {
+            Text(verbatim: AppCopyright.notice)
+                .accessibilityIdentifier("copyright-notice")
+            Text("このアプリのプログラム・絵・文章は、著作権で保護されています。許可なく複製・改変・再配布することはできません。")
+                .accessibilityIdentifier("copyright-description")
+        }
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
     }
 }
 
