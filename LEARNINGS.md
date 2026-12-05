@@ -28,4 +28,4 @@
 
 ## 画面のスクリーンショットを撮るとき
 
-- ループ（Claude Code）から Debug ビルドの実行ファイルを直接起動すると、ウィンドウは `CGWindowListCopyWindowInfo` の on screen の一覧に出ないことがある。`.optionAll` の一覧から owner が `Mullion` のウィンドウ番号を取れば、`screencapture -o -x -l <番号>` でウィンドウだけを撮れる。システムがダークのときにライトで撮るには、起動の引数に `-NSRequiresAquaSystemAppearance YES` を付ける（`-AppleInterfaceStyle Light` は効かない）（2026-12-06）
+- ループ（Claude Code）から Debug ビルドの実行ファイルを直接起動すると、ウィンドウは `CGWindowListCopyWindowInfo` の on screen の一覧に出ないことがある。`.optionAll` の一覧から owner が `Mullion` のウィンドウ番号を取れば、`screencapture -o -x -l <番号> <保存先>.png` でウィンドウだけを撮れる。撮るには `screencapture` を起動するアプリ（Claude Code を動かしているアプリ）に画面収録の許可が要る。上の 2026-10-21 の項目のときは許可が無く失敗したが、2026-12-06 には許可があり撮れた。撮れなかったら、まずその許可を確かめる。システムがダークのときにライトで撮るには、起動の引数に `-NSRequiresAquaSystemAppearance YES` を付ける（`-AppleInterfaceStyle Light` は効かない）（2026-12-06）
